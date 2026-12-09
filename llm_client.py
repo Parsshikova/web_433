@@ -7,6 +7,12 @@ SYSTEM_PROMPT = "Ты эксперт в различных областях и �
 
 
 async def llm(messages: list[dict]) -> str:
+    """
+    Принимает историю сообщений в формате
+    [{"role": "user", "content": "..."}, {"role": "assistant", "content": "..."}],
+    добавляет системный промпт и отправляет запрос в LM Studio.
+    Возвращает текст ответа модели.
+    """
     payload = {
         "model": MODEL_NAME,
         "messages": [
@@ -23,4 +29,6 @@ async def llm(messages: list[dict]) -> str:
         resp.raise_for_status()
 
     data = resp.json()
+
+    # в OpenAI-совместимом API ответ лежит здесь
     return data["choices"][0]["message"]["content"]
